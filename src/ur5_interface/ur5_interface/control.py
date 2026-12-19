@@ -20,9 +20,9 @@ class Control(Node):
             return
         target_position = self.position.copy()
         if msg.data == -1:
-            target_position['elbow_joint'] -= 0.1
+            target_position['shoulder_pan_joint'] -= 1
         elif msg.data == 1:
-            target_position['elbow_joint'] += 0.1
+            target_position['shoulder_pan_joint'] += 1
         else:
             return
         trajectory = JointTrajectory()
@@ -33,8 +33,8 @@ class Control(Node):
         trajectory.points.append(point)
         self.move_publisher.publish(trajectory)
     def show_position(self):
-        if 'elbow_joint' in self.position:
-            angle = self.position['elbow_joint']
+        if 'shoulder_pan_joint' in self.position:
+            angle = self.position['shoulder_pan_joint']
             self.get_logger().info(f'angle: {angle:.3f} rad')
 def main(args=None):
     rclpy.init(args = args)
